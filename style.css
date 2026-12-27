@@ -43,9 +43,10 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 #setup { display: grid; gap: 8px; }
 label { font-weight: 700; }
 input { font: inherit; font-size: 19px; width: 240px; min-height: 48px; padding: 6px 18px; border: 0; border-radius: 24px; background: var(--pale); color: var(--ink); -webkit-user-select: text; user-select: text; }
-#coats { display: flex; gap: 10px; margin-top: 6px; }
+#coats { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 6px; }
 #coats button { width: 48px; height: 48px; padding: 0; border-radius: 50%; background: var(--f); box-shadow: inset 0 0 0 3px rgb(255 255 255 / .25); }
 #coats button[aria-checked=true] { box-shadow: 0 0 0 3px #1c0a20, 0 0 0 6px var(--coral); }
+#coatName { font-weight: 700; text-shadow: 0 1px 10px #1c0a20; }
 .go { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
 .titling #hud, .titling #near { display: none; }
 #title::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(28 10 32 / .88), rgb(28 10 32 / .5) 34%, transparent 56%); pointer-events: none; }
@@ -78,7 +79,7 @@ body:not(.titling) #title { display: none; }
 }
 @media (max-height: 460px) {
   #title { gap: 8px; padding-top: 10px; padding-bottom: 10px; } #title h1 { font-size: 34px; } .go { gap: 8px; } .go button { min-height: 46px; padding: 6px 16px; font-size: 16px; } #title p { font-size: 16px; }
-  #intro { display: none; } #setup { grid-template-columns: auto auto; align-items: center; } #coats { grid-column: 1 / -1; margin: 0; }
+  #intro { display: none; } #setup { grid-template-columns: auto auto; align-items: center; } #coats { grid-column: 1 / -1; margin: 0; } #coatName { display: none; }
   #talk { padding: 10px 16px; } #talk b { font-size: 19px; } #talk p { font-size: 16px; line-height: 1.35; }
   #near { left: auto; right: calc(14px + env(safe-area-inset-right)); bottom: 12px; translate: 0; } #toast { bottom: 14px; max-width: 56vw; }
 }

@@ -1,5 +1,5 @@
 // Keeps the whole game on the device, so it opens without internet. Written by app/build.mjs.
-const CACHE = 'sleeping-cats-app-fa428fb470';
+const CACHE = 'sleeping-cats-app-01726b6e7c';
 const FILES = [
   "./",
   "app.css",

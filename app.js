@@ -8,7 +8,10 @@
 
   if ('serviceWorker' in navigator) {
     const updating = !!navigator.serviceWorker.controller;
-    navigator.serviceWorker.register('sw.js').catch(() => { /* still plays online */ });
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      const look = () => reg.update().catch(() => { /* offline */ }); look();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); }); // iPads keep the app open for days
+    }).catch(() => { /* still plays online */ });
     // A new version has arrived: use it straight away, unless the game has already begun.
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (updating && document.body.classList.contains('titling') && document.activeElement?.id !== 'name') location.reload();
