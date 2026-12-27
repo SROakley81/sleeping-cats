@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The House of Sleeping Cats</title>
+<meta name="description" content="A 3D cat puzzle adventure.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c0a20">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Sleeping Cats">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="app.css">
+<script type="importmap">
+{"imports":{
+ "three":"./vendor/three.module.js",
+ "three/addons/":"./vendor/"
+}}
+</script>
+</head>
+<body class="titling">
+<canvas id="view" aria-label="The 3D house. Drag to look around, tap to walk and to use things."></canvas>
+<div id="fade"></div>
+
+<header id="hud">
+  <div class="tools">
+    <button id="bBook" aria-label="Notebook"><svg viewBox="0 0 24 24"><path d="M5 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5zM9 3v18M12 8h4M12 12h4"/></svg><span>Notebook</span></button>
+    <button id="bHint" aria-label="Hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 15a6.5 6.5 0 1 1 7 0c-.6.5-.8 1.2-.8 1.5H9.3c0-.3-.2-1-.8-1.5z"/></svg><span>Hint</span></button>
+    <button id="bSound" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  </div>
+  <div class="score"><span id="bells" aria-label="Bells found"></span><span id="mice" aria-label="Toy mice found"></span></div>
+</header>
+
+<div id="tag" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+<nav id="near"><button id="rules" hidden></button><button id="back">Step back</button></nav>
+
+<section id="talk" hidden aria-live="polite">
+  <b id="who"></b><p id="line"></p><button id="next">Next</button>
+</section>
+
+<main id="title">
+  <h1>The House of Sleeping Cats</h1>
+  <p id="intro">Everyone in this house has fallen asleep. You are the only kitten awake.</p>
+  <div id="setup">
+    <label for="name">Your kitten’s name</label>
+    <input id="name" maxlength="14" autocomplete="off" placeholder="Pip">
+    <div id="coats" role="radiogroup" aria-label="Your kitten’s fur"></div>
+  </div>
+  <div class="go"><button id="start" class="big" disabled>Opening the door…</button><button id="town" disabled>Explore the town</button><button id="fresh" hidden>Start again</button></div>
+</main>
+
+<div id="sheet" hidden><div class="page" role="dialog" aria-modal="true" aria-labelledby="sheetT"><button id="close" aria-label="Close">×</button><h2 id="sheetT"></h2><div id="sheetB"></div></div></div>
+
+<script type="module" src="js/main.js"></script>
+<script type="module" src="app.js"></script>
+<script>
+{
+  // If the 3D library cannot load, say so instead of waiting for ever.
+  setTimeout(() => { if (!window.game) document.getElementById('intro').textContent = 'The house is taking a while to open. Check the internet connection, then reload this page.'; }, 15000);
+}
+</script>
+</body>
+</html>

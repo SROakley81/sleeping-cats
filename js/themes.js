@@ -1,0 +1,58 @@
+// The theme of each house in the town: colours, rooms, pictures and things to say. No 3D in this file.
+// Rooms are "Name:furniture". Furniture comes from furniture.js, themed pieces and hats from props.js.
+// Colours are [wall, wall print, panels, trim, rug, rug pattern, floor, evening sky].
+const theme = (id, word, icons, props, paint, colours, rooms, wake, hello) => ({ id, word, icons, props, paint, wake, hello, looks: colours.map(look), rooms: rooms.split(', ').map(s => { const [name, prop] = s.split(':'); return { name, prop }; }) });
+const shade = (hex, k) => '#' + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * k))).toString(16).padStart(2, '0')).join('');
+function look([bg, fg, panel, trim, rug, rug2, floor, sky]) { return { bg, fg, panel, trim, rug: [rug, rug2, trim], floor: [floor, shade(floor, 0.76)], sky: [shade(sky, 0.28), shade(sky, 0.72), shade(sky, 1.45)], key: '#ffecc8', side: fg }; }
+
+export const HOUSE_THEMES = [
+  theme('pirate', 'Pirate', ['anchor', 'skull', 'fish'], ['chest', 'cannon', 'barrels'], ['#8a5a3c', '#2f3a5a', '#f2dfb8'],
+    [['#7a4f36', '#b98a5a', '#4a2f26', '#ecd3a0', '#a83232', '#ffd98a', '#8a5a38', '#4a6a9a'], ['#2f4a72', '#6f94c0', '#6b432c', '#f0d9a8', '#22365a', '#e8c060', '#7a5236', '#3f7fa0'], ['#a8463c', '#e08a68', '#3a2a3a', '#f4dcae', '#2a2436', '#ffc85a', '#94643e', '#b0607a']],
+    'Captain’s Cabin:bed, Ship’s Galley:stove, Treasure Hold:trophy, Chart Room:globe, Crow’s Nest:telescope, Hammock Deck:bed, Parrot Room:plant, Cannon Deck:drum, Rope Room:yarn, Biscuit Barrel Bar:table',
+    ['Arrr… is it morning on the seven seas?', 'Shiver my whiskers! Ye solved the lot!'], 'Ahoy! Every pirate in here is snoring.'),
+  theme('space', 'Rocket', ['rocket', 'planet', 'star'], ['rocket', 'planet', 'console'], ['#c4cfe4', '#d8483f', '#ffffff'],
+    [['#26305e', '#6f86d8', '#39457c', '#cfd9f0', '#4a2f90', '#7fe0ff', '#5c678c', '#4a3fa0'], ['#4a3a86', '#a894ea', '#2a2456', '#e0e4ff', '#20205a', '#ff9ad0', '#6a6494', '#7a3fa0'], ['#2f6a86', '#8fd4e8', '#1f3a56', '#e6f4fa', '#d8583f', '#ffe08a', '#6f7f94', '#2f6fb0']],
+    'Mission Control:telescope, Moon Lab:globe, Sleeping Pods:bed, Space Kitchen:stove, Alien Garden:jungle, Engine Room:washer, Star Deck:telescope, Rocket Garage:blocks, Comet Lounge:armchair, Gravity Gym:horse',
+    ['Houston, we have a… yawn.', 'Three, two, one… awake! You solved them all!'], 'Beep. All the space cats are asleep.'),
+  theme('candy', 'Candy', ['sweet', 'lolly', 'star'], ['lollies', 'cake', 'gumballs'], ['#ffc2d8', '#8a4a3a', '#fffaf0'],
+    [['#ff9fc0', '#ffe0ec', '#a85a48', '#fff4ec', '#e0508a', '#ffe89a', '#c98a62', '#d070b0'], ['#9fe0cc', '#eafff4', '#d8709a', '#fffaf0', '#4fb09a', '#ff9fc0', '#d09a70', '#70b0d0'], ['#ffd884', '#fff6d0', '#c0605a', '#fffdf2', '#f08a4a', '#9fe0e8', '#c08a5a', '#f09a70']],
+    'Toffee Kitchen:stove, Marshmallow Room:bed, Jelly Parlour:table, Cocoa Bathroom:bath, Lollipop Garden:plant, Gingerbread Study:shelves, Sherbet Studio:easel, Bubblegum Den:armchair, Sprinkle Room:blocks, Honeycomb Hall:trophy',
+    ['Mmm… five more marshmallows…', 'Sweet! You cracked every single one!'], 'Mmm, it smells of toffee. Everyone has dozed off.'),
+  theme('ocean', 'Mermaid', ['shell', 'fish', 'anchor'], ['coral', 'clam', 'tank'], ['#7fd4d0', '#2f6f9a', '#f4fff8'],
+    [['#2f86a4', '#8fdcea', '#1f5470', '#e4fbf4', '#1f6a8a', '#ffb09a', '#c4b088', '#2f8fb0'], ['#4fb4a8', '#c4fae8', '#2a6a86', '#fff8e8', '#ff8a7a', '#ffe8b8', '#cdb890', '#3fa0a8'], ['#3f5fa8', '#94b8f4', '#28407c', '#dff0ff', '#6a4fb0', '#8ff0e0', '#a8a08c', '#3f50b0']],
+    'Coral Cave:jungle, Pearl Room:trophy, Bubble Bath:bath, Seaweed Salon:armchair, Whale Song Room:piano, Shell Kitchen:stove, Tide Pool:bath, Sunken Library:shelves, Seahorse Stable:horse, Lagoon Lounge:bed',
+    ['Blub… oh! I am not a fish after all.', 'You swam through every puzzle, {name}!'], 'Blub blub. The mer-cats are sound asleep.'),
+  theme('dino', 'Dinosaur', ['bone', 'track', 'leaf'], ['dino', 'nest', 'volcano'], ['#b8c47a', '#7a5a3a', '#fbf4d8'],
+    [['#8fae5a', '#d4e89a', '#5a4a30', '#f4ecc8', '#b05a34', '#ffe09a', '#94704a', '#d08a4a'], ['#d49a5a', '#f8d49a', '#5f6a38', '#fff4d4', '#4a7a4a', '#ffd070', '#84603e', '#d0604a'], ['#5f8a80', '#b4e0cc', '#6a4a34', '#f0ecd0', '#a8483a', '#f0d890', '#7a6248', '#5f9a80']],
+    'Fossil Lab:shelves, Egg Nursery:bed, Fern Forest:jungle, Volcano Room:stove, Bone Museum:trophy, Swamp Bath:bath, Stomping Hall:drum, Cave Paintings:easel, Raptor Playroom:blocks, Long Neck Loft:horse',
+    ['ROAR! …sorry, I was dreaming that I was huge.', 'Dino-mite! Not one puzzle left!'], 'Shhh. That rumbling is only the snoring.'),
+  theme('magic', 'Wizard', ['hat', 'wand', 'moon'], ['cauldron', 'crystal', 'bighat'], ['#8a78c8', '#3a2a6a', '#f4e4b0'],
+    [['#5a3f94', '#b094ec', '#34245c', '#ecd890', '#2f6a5a', '#ffd86a', '#6a4a5e', '#6a3fb0'], ['#2f5a5e', '#86ccb8', '#203c48', '#f0dc98', '#6a2f7a', '#a0f0b0', '#64503e', '#2f8080'], ['#8a3f6a', '#e494bc', '#4a2044', '#f4e0a8', '#3a2f7a', '#ffc86a', '#70483e', '#a0407a']],
+    'Potion Kitchen:stove, Spell Library:shelves, Owl Tower:telescope, Crystal Room:globe, Broom Cupboard:wardrobe, Dragon Den:armchair, Invisible Room:table, Wand Workshop:easel, Moon Bath:bath, Charm School:piano',
+    ['Abra… cada… snore. Oh! I am awake!', 'Magic! Did you use a spell, or just your brain?'], 'A sleeping spell has got every cat in here.'),
+  theme('circus', 'Circus', ['tent', 'balloon', 'star'], ['bigtop', 'balloons', 'starball'], ['#fff0d0', '#e0403f', '#ffd23d'],
+    [['#e0504a', '#ffd8b0', '#2f4a94', '#fff0cc', '#2f5ab0', '#ffd84a', '#b8804a', '#d0604a'], ['#ffcf5a', '#fff4c0', '#c03a48', '#fffae4', '#d8403f', '#8fd8f0', '#a8743f', '#f0a04a'], ['#4a8ad0', '#c4e4ff', '#a8304a', '#fff4d0', '#f0b030', '#ff7a6a', '#b0804e', '#4a70c0']],
+    'Big Top:drum, Clown Dressing Room:wardrobe, Juggling Room:yarn, Popcorn Kitchen:stove, Band Stand:piano, Trapeze Room:bed, Magic Box Room:blocks, Ticket Office:shelves, Lion Lounge:armchair, Merry-Go-Round:horse',
+    ['Ta-daaa… zzz… ta-daaa!', 'Ladies and gentlecats, the amazing {name}!'], 'The show must go on, but every star is asleep.'),
+  theme('jungle', 'Jungle', ['leaf', 'paw', 'flower'], ['totem', 'palm', 'drumfire'], ['#c49a5a', '#4a8a3f', '#f0e8b0'],
+    [['#3f8a52', '#94d48a', '#6a4a2a', '#ecdca0', '#c8582f', '#ffd86a', '#8a6236', '#3f9a6a'], ['#8a9a3f', '#dcec8a', '#4a5a28', '#f8ecb8', '#2f6a5a', '#ff9a5a', '#94683a', '#c0a03f'], ['#2f6a6a', '#7fc8b0', '#5a3f2a', '#f0dca8', '#e0803a', '#d8f08a', '#7a5a38', '#2f7a8a']],
+    'Tiger Terrace:armchair, Vine Room:jungle, Monkey Kitchen:stove, Waterfall Bath:bath, Temple Room:trophy, Orchid House:plant, Drum Circle:drum, Hammock Hut:bed, Explorer’s Study:globe, Banana Store:shelves',
+    ['Rawr. Did I sound like a tiger? I dreamt that I was one.', 'You found your way through all of it, {name}!'], 'Even the parrots are whispering. Everyone is asleep.'),
+  theme('ice', 'Ice', ['flake', 'moon', 'fish'], ['icicles', 'snowcat', 'igloo'], ['#d4ecfa', '#6a9ad0', '#ffffff'],
+    [['#7ab4dc', '#e0f6ff', '#3f6a9a', '#f4fcff', '#3f70b8', '#c4f0ff', '#8aa4b8', '#4a80c0'], ['#a4a8e4', '#eceaff', '#5a5aa0', '#fafaff', '#7a4fb0', '#bfe8ff', '#9a9ab4', '#7060c0'], ['#6fc4c4', '#dcfffa', '#2f6f80', '#f2fffd', '#d05a78', '#e4fbff', '#8aa8a8', '#3fa0b0']],
+    'Snow Kitchen:stove, Penguin Parlour:table, Ice Rink:drum, Mitten Room:yarn, Aurora Room:telescope, Hot Cocoa Corner:armchair, Frosty Bedroom:bed, Sled Garage:horse, Snowflake Studio:easel, Warm Bath:bath',
+    ['Brrr… who took my blanket?', 'You melted every one of those puzzles!'], 'Brrr! The cats are all curled up tight.'),
+  theme('robot', 'Robot', ['gear', 'bolt', 'star'], ['robocat', 'gears', 'coil'], ['#a8b4bc', '#e08a2f', '#f0f4f0'],
+    [['#5a7484', '#a8ccd8', '#35454f', '#e4ecec', '#d8702f', '#8ff0e0', '#747c80', '#4a8090'], ['#c8844a', '#ffd09a', '#4a4038', '#f4e8d4', '#2f7a80', '#ffd84a', '#7a6a5c', '#b0704a'], ['#6a6494', '#bcb4ec', '#3a3658', '#ecebf8', '#3fa06a', '#ffe06a', '#70708a', '#6050a0']],
+    'Robot Workshop:blocks, Battery Room:washer, Oil Bath:bath, Gear Tower:globe, Invention Lab:telescope, Toast Machine:stove, Charging Bay:bed, Spare Parts:shelves, Laser Lounge:armchair, Music Box:piano',
+    ['Bzzt. Cat is now switched on.', 'Puzzle count: zero. Purr level: maximum!'], 'Bzzt. Every cat here is in sleep mode.'),
+  theme('farm', 'Farm', ['carrot', 'flower', 'paw'], ['hay', 'pumpkins', 'sunflowers'], ['#c8483a', '#5a4a44', '#fff4e0'],
+    [['#f0c878', '#fff0c0', '#8a4a34', '#fff6e0', '#b83f34', '#ffe090', '#a87848', '#f0a060'], ['#94c47a', '#e4f8c0', '#a8503a', '#fffae6', '#5a7a3a', '#ffcf6a', '#9a7048', '#90b060'], ['#9cc8e4', '#ecf8ff', '#7a5a3a', '#fffaea', '#d8703a', '#fff0a8', '#a47a50', '#70a0d0']],
+    'Farm Kitchen:stove, Milking Parlour:washer, Hay Loft:bed, Pumpkin Cellar:table, Apple Store:shelves, Seed Room:plant, Wool Room:yarn, Tractor Shed:blocks, Pony Stable:horse, Honey Pantry:trophy',
+    ['Cock-a-doodle… who? Where is the rooster?', 'You worked harder than a sheepdog, {name}!'], 'Baa. Counting sheep has worked far too well.'),
+  theme('royal', 'Royal', ['crown', 'flower', 'star'], ['throne', 'knight', 'banner'], ['#e8dcc8', '#6a3f9a', '#f0c850'],
+    [['#7a2f4a', '#d8809a', '#48203a', '#f0d070', '#4a2a7a', '#ffd86a', '#8a5a48', '#a0406a'], ['#3f4a94', '#98a8f0', '#282c5c', '#f4d880', '#8a2a3a', '#ffe08a', '#7c5850', '#4a4ab0'], ['#e4d0a0', '#fffae0', '#6a3f7a', '#fff8e0', '#6a2f8a', '#f0c050', '#a07858', '#e0a070']],
+    'Throne Room:trophy, Royal Bedroom:bed, Banquet Hall:table, Queen’s Library:shelves, Knights’ Hall:wardrobe, Jewel Room:trophy, Ballroom:piano, Portrait Studio:easel, Golden Bath:bath, Royal Stable:horse',
+    ['We are not amused. Oh, wait. Yes, we are!', 'We hereby name you Sir, Lady and Champion {name}!'], 'Hear ye! Hear ye! The whole court is asleep.'),
+];
+export const themeOf = id => HOUSE_THEMES.find(t => t.id === id);
