@@ -1,5 +1,5 @@
 // Keeps the whole game on the device, so it opens without internet. Written by app/build.mjs.
-const CACHE = 'sleeping-cats-app-18322b83e2';
+const CACHE = 'sleeping-cats-app-fa428fb470';
 const FILES = [
   "./",
   "app.css",
@@ -11,41 +11,17 @@ const FILES = [
   "fonts/caprasimo-400-latin-ext.woff2",
   "fonts/caprasimo-400-latin.woff2",
   "fonts/fonts.css",
+  "game.js",
   "icon-180.png",
   "icon-192.png",
   "icon-512.png",
   "index.html",
-  "js/audio.js",
-  "js/cats.js",
-  "js/dreams.js",
-  "js/endless.js",
-  "js/furniture.js",
-  "js/homes.js",
-  "js/kit.js",
-  "js/lane.js",
-  "js/main.js",
-  "js/maths.js",
-  "js/mathstages.js",
-  "js/props.js",
-  "js/puzzles.js",
-  "js/questions.js",
-  "js/rooms.js",
-  "js/schoolstages.js",
-  "js/stages.js",
-  "js/story.js",
-  "js/subjects.js",
-  "js/themes.js",
-  "js/town.js",
   "manifest.webmanifest",
-  "style.css",
-  "vendor/geometries/RoundedBoxGeometry.js",
-  "vendor/three.core.js",
-  "vendor/three.module.js",
-  "vendor/utils/BufferGeometryUtils.js"
+  "style.css"
 ];
 
 self.addEventListener('install', e => e.waitUntil(
-  caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))));
+  caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 
 // Other apps can share this web address, so only this game's old copies are cleared.
 self.addEventListener('activate', e => e.waitUntil(caches.keys()

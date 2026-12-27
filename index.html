@@ -17,12 +17,6 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="app.css">
-<script type="importmap">
-{"imports":{
- "three":"./vendor/three.module.js",
- "three/addons/":"./vendor/"
-}}
-</script>
 </head>
 <body class="titling">
 <canvas id="view" aria-label="The 3D house. Drag to look around, tap to walk and to use things."></canvas>
@@ -58,13 +52,24 @@
 
 <div id="sheet" hidden><div class="page" role="dialog" aria-modal="true" aria-labelledby="sheetT"><button id="close" aria-label="Close">×</button><h2 id="sheetT"></h2><div id="sheetB"></div></div></div>
 
-<script type="module" src="js/main.js"></script>
-<script type="module" src="app.js"></script>
 <script>
-{
-  // If the 3D library cannot load, say so instead of waiting for ever.
-  setTimeout(() => { if (!window.game) document.getElementById('intro').textContent = 'The house is taking a while to open. Check the internet connection, then reload this page.'; }, 15000);
-}
+// If the game cannot open, say why. Plain old JavaScript, so that old browsers can run it too.
+(function () {
+  var problem = '', intro = document.getElementById('intro');
+  function tell(text) { if (!window.game) intro.textContent = text; }
+  addEventListener('error', function (e) {
+    if (window.game || problem) return;
+    problem = e.message || 'a file did not load'; check();
+  }, true);
+  function check() {
+    var gl = null; try { gl = document.createElement('canvas').getContext('webgl2'); } catch (e) { /* counts as none */ }
+    if (!gl) return tell('This device cannot draw the 3D house. On an iPad or iPhone, open Settings, General, Software Update, install the newest version, and try again.');
+    tell(problem ? 'The house could not open. Close the game and open it again. If that does not help, show a grown-up this note: ' + problem : 'The house is still opening. If nothing happens in another minute, close the game and open it again.');
+  }
+  setTimeout(check, 20000);
+})();
 </script>
+<script src="app.js"></script>
+<script src="game.js"></script>
 </body>
 </html>
